@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>منصة تمكين | عالم التفاصيل</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        /* إعدادات الألوان الداكنة */
+        :root {
+            --primary-color: #00e676; /* أخضر نيون */
+            --primary-hover: #00c853;
+            --secondary-color: #2979ff; /* أزرق للتبويبات */
+            --bg-color: #0a0a0a;
+            --card-bg: #1a1a1a;
+            --card-hover: #252525;
+            --text-color: #e0e0e0;
+            --heading-color: #ffffff;
+            --border-color: #333;
+            --shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.8;
+            overflow-x: hidden;
+        }
+        a { text-decoration: none; color: inherit; transition: 0.3s; }
+        ul { list-style: none; }
+
+        /* الهيدر */
+        header {
+            background-color: rgba(10, 10, 10, 0.95);
+            border-bottom: 1px solid var(--border-color);
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+        nav { display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-size: 1.8rem; font-weight: 800; color: var(--heading-color); display: flex; align-items: center; gap: 10px; }
+        .logo span { color: var(--primary-color); }
+
+        /* واجهة الهيرو */
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.8), rgba(0,0,0,0.9)), url('https://picsum.photos/seed/night/1920/1080.jpg');
+            background-size: cover;
+            background-position: center;
+            padding: 100px 0;
+            text-align: center;
+            color: #fff;
+        }
+        .hero h1 { font-size: 3rem; margin-bottom: 20px; }
+        .hero p { font-size: 1.2rem; color: #ccc; max-width: 800px; margin: 0 auto; }
+
+        /* شبكة البطاقات الخمس الرئيسية */
+        .main-section { padding: 60px 0; display: block; transition: 0.5s; }
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+        }
+        .feature-card {
+            background: var(--card-bg);
+            padding: 30px 20px;
+            border-radius: 12px;
+            text-align: center;
+            border: 1px solid var(--border-color);
+            cursor: pointer;
+            transition: 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+        .feature-card:hover {
+            border-color: var(--primary-color);
+            transform: translateY(-5px);
+            box-shadow: 0 0 20px rgba(0, 230, 118, 0.2);
+        }
+        .feature-icon { font-size: 3rem; margin-bottom: 15px; display: block; }
+        .feature-card h3 { color: var(--heading-color); font-size: 1.2rem; margin-bottom: 10px; }
+        .feature-card p { font-size: 0.9rem; color: #888; }
+        .click-hint {
+            font-size: 0.8rem; color: var(--primary-color); margin-top: 15px; opacity: 0; transition: 0.3s;
+        }
+        .feature-card:hover .click-hint { opacity: 1; }
+
+        /* واجهة التفاصيل (المخفية مبدئياً) */
+        .detail-section {
+            display: none;
+            padding: 40px 0;
+            animation: fadeIn 0.5s ease;
+        }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+        .back-btn {
+            background: transparent; border: 1px solid var(--border-color); color: #fff;
+            padding: 10px 20px; border-radius: 30px; cursor: pointer; margin-bottom: 30px;
+            display: inline-flex; align-items: center; gap: 10px; transition: 0.3s;
+        }
+        .back-btn:hover { background: var(--primary-color); border-color: var(--primary-color); color: #000; }
+
+        .detail-header { text-align: center; margin-bottom: 40px; }
+        .detail-header h2 { font-size: 2.5rem; color: var(--heading-color); }
+        .detail-header p { color: var(--primary-color); font-size: 1.2rem; }
+
+        /* تبويبات الأقسام الفرعية (5 تبويبات) */
+        .sub-tabs { display: flex; justify-content: center; gap: 10px; margin-bottom: 40px; flex-wrap: wrap; }
+        .sub-tab-btn {
+            background: var(--card-bg); border: 1px solid var(--border-color);
+            color: var(--text-color); padding: 12px 25px; border-radius: 8px;
+            cursor: pointer; font-family: 'Tajawal', sans-serif; font-weight: 600;
+            transition: 0.3s;
+        }
+        .sub-tab-btn.active, .sub-tab-btn:hover {
+            background: var(--secondary-color); border-color: var(--secondary-color); color: #fff;
+        }
+
+        /* محتوى التفاصيل */
+        .content-box {
+            background: var(--card-bg); border-radius: 15px; padding: 40px;
+            border: 1px solid var(--border-color); min-height: 400px;
+            display: none; /* مخفي افتراضياً */
+        }
+        .content-box.active { display: block; animation: slideIn 0.4s ease; }
+        @keyframes slideIn { from { opacity: 0; transform: translateX(20px); } to { opacity: 1; transform: translateX(0); } }
+
+        .content-title { font-size: 1.8rem; color: var(--heading-color); margin-bottom: 25px; border-right: 4px solid var(--primary-color); padding-right: 15px; }
+        .content-list li {
+            margin-bottom: 20px; padding-bottom: 20px; border-bottom: 1px solid #333;
+            display: flex; gap: 15px; align-items: flex-start;
+        }
+        .list-icon { color: var(--secondary-color); font-size: 1.5rem; min-width: 30px; }
+        .list-text h4 { font-size: 1.2rem; color: #fff; margin-bottom: 5px; }
+        .list-text p { font-size: 0.95rem; color: #bbb; }
+
+        /* قسم التسجيل */
+        .join-section {
+            background: #111; padding: 60px 0; border-top: 1px solid var(--border-color);
+            text-align: center;
+        }
+        .whatsapp-btn {
+            background: #25D366; color: white; border: none; padding: 15px 40px;
+            border-radius: 50px; font-size: 1.2rem; font-weight: bold; cursor: pointer;
+            display: inline-flex; align-items: center; gap: 10px; transition: 0.3s; margin-top: 20px;
+        }
+        .whatsapp-btn:hover { background: #128C7E; transform: scale(1.05); }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2rem; }
+            .sub-tabs { flex-direction: column; }
+            .content-list li { flex-direction: column; gap: 5px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container">
+            <nav>
+                <div class="logo">
+                    <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="var(--primary-color)" stroke-width="2">
+                        <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+                    </svg>
+                    منصة <span>تمكين</span>
+                </div>
+                <button class="whatsapp-btn" style="padding: 8px 20px; font-size: 1rem; margin:0;" onclick="window.location.href='#join'">
+                    تواصل معنا
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- واجهة الهيرو الرئيسية -->
+    <section class="hero">
+        <div class="container">
+            <h1>اكتشف عوالم تمكين التفصيلية</h1>
+            <p>اختر أحد المحاور الخمس لترى الأنشطة، التدريبات، الورش، النقاشات والاقتراحات المتخصصة لكل مجال.</p>
+        </div>
+    </section>
+
+    <!-- قسم البطاقات الخمس الرئيسية -->
+    <section class="main-section container" id="mainSection">
+        <div class="features-grid">
+            <!-- بطاقة 1 -->
+            <div class="feature-card" onclick="openDetails('family')">
+                <span class="feature-icon">👨‍👩‍👧‍👦</span>
+                <h3>التربية الأسرية</h3>
+                <p>بناء جيل واعٍ ومتماسك</p>
+                <div class="click-hint">اضغط للاستكشاف</div>
+            </div>
+            <!-- بطاقة 2 -->
+            <div class="feature-card" onclick="openDetails('arabic')">
+                <span class="feature-icon">📚</span>
+                <h3>اللغة العربية</h3>
+                <p>هويتنا في كلماتنا</p>
+                <div class="click-hint">اضغط للاستكشاف</div>
+            </div>
+            <!-- بطاقة 3 -->
+            <div class="feature-card" onclick="openDetails('mental')">
+                <span class="feature-icon">🧠</span>
+                <h3>الصحة النفسية</h3>
+                <p>عقل سديد في جسم سليم</p>
+                <div class="click-hint">اضغط للاستكشاف</div>
+            </div>
+            <!-- بطاقة 4 -->
+            <div class="feature-card" onclick="openDetails('tech')">
+                <span class="feature-icon">💻</span>
+                <h3>الذكاء الرقمي</h3>
+                <p>تقنية بذكاء وأمان</p>
+                <div class="click-hint">اضغط للاستكشاف</div>
+            </div>
+            <!-- بطاقة 5 -->
+            <div class="feature-card" onclick="openDetails('school')">
+                <span class="feature-icon">🤝</span>
+                <h3>الشراكة المدرسية</h3>
+                <p>بيت ومدرسة.. هدف واحد</p>
+                <div class="click-hint">اضغط للاستكشاف</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم التفاصيل (يظهر عند الضغط على بطاقة) -->
+    <section class="detail-section container" id="detailSection">
+        <button class="back-btn" onclick="closeDetails()">
+            <span>➜</span> العودة للمحاور الرئيسية
+        </button>
+        
+        <div class="detail-header">
+            <h2 id="detailTitle">عنوان القسم</h2>
+            <p id="detailDesc">وصف مختصر للقسم</p>
+        </div>
+
+        <!-- التبويبات الفرعية -->
+        <div class="sub-tabs">
+            <button class="sub-tab-btn active" onclick="switchTab('activities')">الأنشطة</button>
+            <button class="sub-tab-btn" onclick="switchTab('exercises')">التدريبات والتمارين</button>
+            <button class="sub-tab-btn" onclick="switchTab('workshops')">ورش العمل</button>
+            <button class="sub-tab-btn" onclick="switchTab('discussions')">المناقشات</button>
+            <button class="sub-tab-btn" onclick="switchTab('suggestions')">الاقتراحات</button>
+        </div>
+
+        <!-- محتوى الأنشطة -->
+        <div id="activities" class="content-box active">
+            <h3 class="content-title">أنشطة تفاعلية وممتعة</h3>
+            <ul class="content-list" id="list-activities">
+                <!-- سيتم تعبئته بالجافاسكريبت -->
+            </ul>
+        </div>
+
+        <!-- محتوى التدريبات -->
+        <div id="exercises" class="content-box">
+            <h3 class="content-title">تدريبات عملية وتمارين يومية</h3>
+            <ul class="content-list" id="list-exercises"></ul>
+        </div>
+
+        <!-- محتوى ورش العمل -->
+        <div id="workshops" class="content-box">
+            <h3 class="content-title">ورش عمل متخصصة</h3>
+            <ul class="content-list" id="list-workshops"></ul>
+        </div>
+
+        <!-- محتوى المناقشات -->
+        <div id="discussions" class="content-box">
+            <h3 class="content-title">محاور للنقاش البناء</h3>
+            <ul class="content-list" id="list-discussions"></ul>
+        </div>
+
+        <!-- محتوى الاقتراحات -->
+        <div id="suggestions" class="content-box">
+            <h3 class="content-title">مساحة لاقتراحاتك لتطوير القسم</h3>
+            <ul class="content-list" id="list-suggestions"></ul>
+        </div>
+    </section>
+
+    <!-- قسم التسجيل -->
+    <section class="join-section" id="join">
+        <div class="container">
+            <h2 style="color: #fff; margin-bottom: 20px;">انضم إلينا في رحلة التمكين</h2>
+            <p style="color: #aaa; max-width: 600px; margin: 0 auto;">سجل بياناتك الآن ليصلك جدول الأنشطة والورش القادمة مباشرة على واتسابك.</p>
+            
+            <form id="whatsappForm" onsubmit="sendToWhatsapp(event)" style="max-width: 500px; margin: 30px auto; display: flex; flex-direction: column; gap: 15px;">
+                <input type="text" id="fullname" class="form-control" placeholder="الاسم الكامل" required style="padding: 15px; border-radius: 8px; border: 1px solid #333; background: #222; color: #fff;">
+                <button type="submit" class="whatsapp-btn">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="white"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.711 2.598 2.664-.698c.928.509 1.841.737 2.796.737 3.181 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.768-5.771zm6.257 9.693l-.182.731c-.193.775-1.016 1.402-1.812 1.402-3.608 0-6.54-2.933-6.542-6.542 0-.796.627-1.619 1.403-1.812l.73-.182c.458-.114.946.127 1.153.552l.578 1.221c.168.355.088.778-.197 1.044l-.476.44c.44 1.067 1.222 1.849 2.29 2.29l.439-.476c.266-.285.69-.365 1.044-.197l1.222.578c.425.207.666.695.551 1.153z"/></svg>
+                    تسجيل عبر واتساب
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <script>
+        // قاعدة البيانات النصية للمحتوى التفصيلي (5 بطاقات × 5 أقسام)
+        const data = {
+            'family': {
+                title: 'التربية الأسرية',
+                desc: 'محاور متكاملة لبناء أسرة متماسكة وواعية',
+                activities: [
+                    { title: 'ليلة العائلة', desc: 'نشاط أسبوعي يخصص لمشاركة القصص وتناول وجبة عشاء مشتركة دون استخدام الهواتف.' },
+                    { title: 'مسابقة المواهب المنزلية', desc: 'اكتشاف مهارات الأطفال في الطبخ، الرسم، أو الترتيب وتكريمهم.' },
+                    { title: 'رحلة استكشاف', desc: 'زيارة لمتاحف أو حدائق طبيعية لتعزيز الربط الأسري.' }
+                ],
+                exercises: [
+                    { title: 'تمرين الاستماع النشط', desc: 'جلسة لمدة 10 دقائق يومياً يستمع فيها الأب للابن دون مقاطعة.' },
+                    { title: 'تدريب حل النزاعات', desc: 'لعب أدوار يمثل فيها الأبناء موقفاً خلافياً ويتم تدريبهم على الحل السلمي.' },
+                    { title: 'مخطط الواجبات المشتركة', desc: 'توزيع المهام المنزلية على جميع أفراد الأسرة بجدول واضح.' }
+                ],
+                workshops: [
+                    { title: 'التربية الإيجابية', desc: 'ورشة تعلم كيفية تحويل العقاب إلى توجيه بناء.' },
+                    { title: 'فن التواصل', desc: 'مهارات الحديث مع الأبناء في مراحل المراهقة.' },
+                    { title: 'إدارة المال الأسري', desc: 'كيف نعلم أطفالنا القيمة المالية والتوفير.' }
+                ],
+                discussions: [
+                    { title: 'تأثير وسائل التواصل', desc: 'كيف نحد من استخدام الأطفال للهواتف؟' },
+                    { title: 'التفاوض مع المراهق', desc: 'هل نحن أصدقاء أم سلطة؟' }
+                ],
+                suggestions: [
+                    { title: 'إضافة قصص ناجحة', desc: 'اقتراح إضافة قسم لقصص أسر عربية نجحت في التربية.' },
+                    { title: 'استشارات مباشرة', desc: 'طلب إضافة محادثة فيديو مع مختصين.' }
+                ]
+            },
+            'arabic': {
+                title: 'اللغة العربية',
+                desc: 'تعزيز الهوية من خلال فنون لغتنا الجميلة',
+                activities: [
+                    { title: 'مسابقة الخط العربي', desc: 'تحدي أسبوعي لكتابة أجمل الآيات أو الأقوال المأثورة.' },
+                    { title: 'حكاية بالفصحى', desc: 'نشاط يحكي فيه الطفل قصة قبل النوم باللغة العربية الفصحى.' },
+                    { title: 'المسرح المدرسي', desc: 'تمثيل مسرحيات قصيرة مستوحاة من التراث العربي.' }
+                ],
+                exercises: [
+                    { title: 'تمارين الإعراب', desc: 'أوراق عمل تفاعلية لإعراب الجمل المختلفة.' },
+                    { title: 'إثراء المفردات', desc: 'تحدي حفظ 5 كلمات جديدة يومياً واستخدامها في جمل.' },
+                    { title: 'قراءة نقدية', desc: 'قراءة نص قصير وتلخيصه واستخراج الأفكار الرئيسية.' }
+                ],
+                workshops: [
+                    { title: 'أساسيات النحو', desc: 'دورة مكثفة لقواعد اللغة العربية للمبتدئين.' },
+                    { title: 'فن البلاغة', desc: 'فهم التشبيه، الاستعارة، والمجاز بأسلوب مبسط.' },
+                    { title: 'الخط العربي الرقمي', desc: 'كيفية استخدام خطوط عربية جميلة في التصميم.' }
+                ],
+                discussions: [
+                    { title: 'اللغة الأم واللغات الأجنبية', desc: 'كيف نتوازن بين تعلم الإنجليزية والحفاظ على العربية؟' },
+                    { title: 'اللهجة مقابل الفصحى', desc: 'متى نستخدم الفصحى في حياتنا اليومية؟' }
+                ],
+                suggestions: [
+                    { title: 'قاموس مصور', desc: 'اقتراح إضافة قاموس عربي مصور للأطفال.' },
+                    { title: 'ألعاب لغوية', desc: 'طلب إضافة ألعاب كلمات متقاطعة تفاعلية.' }
+                ]
+            },
+            'mental': {
+                title: 'الصحة النفسية',
+                desc: 'رعاية العقل والروح لبيئة صحية',
+                activities: [
+                    { title: 'جلسة تأمل', desc: 'ممارسة التأمل الجماعي لمدة 15 دقيقة لتهدئة الأعصاب.' },
+                    { title: 'اليوم الإيجابي', desc: 'تحدي كتابة 3 أشياء إيجابية حدثت خلال اليوم.' },
+                    { title: 'الرسم العلاجي', desc: 'التعبير عن المشاعر عبر الألوان والورق دون كلمات.' }
+                ],
+                exercises: [
+                    { title: 'تنفس عميق 4-7-8', desc: 'تمرين تنفس لتقليل التوتر والقلق الفوري.' },
+                    { title: 'كتابة المشاعر', desc: 'اليومية الشخصية: تفريغ ما في القلب على الورق.' },
+                    { title: 'تخيل مكان آمن', desc: 'تمرين إغلاق العين وتخيل مكان يمنح السلامة والراحة.' }
+                ],
+                workshops: [
+                    { title: 'فهم القلق', desc: 'ورشة تشرح أسباب القلق وكيفية التعامل معه.' },
+                    { title: 'الذكاء العاطفي', desc: 'تنمية مهارة فهم مشاعر الآخرين وإدارتها.' },
+                    { title: 'الاحتراق النفسي', desc: 'كيف نحمي أنفسنا من الإرهاق النفسي والعمل المستمر.' }
+                ],
+                discussions: [
+                    { title: 'وصمة العلاج النفسي', desc: 'لماذا نتردد في زيارة الطبيب النفسي؟' },
+                    { title: 'ضغوط الدراسة', desc: 'كيف نساعد أطفالنا على تخفيف ضغط الامتحانات؟' }
+                ],
+                suggestions: [
+                    { title: 'قسم الطوارئ', desc: 'اقتراح إضافة أرقام خط ساخن للدعم النفسي.' },
+                    { title: 'قصص ملهمة', desc: 'قصص أشخاص تغلبوا على الاكتئاب.' }
+                ]
+            },
+            'tech': {
+                title: 'الذكاء الرقمي',
+                desc: 'استخدام التكنولوجيا بذكاء وأمان',
+                activities: [
+                    { title: 'ساعة البرمجة', desc: 'أنشطة تعليمية مبسطة لمفاهيم البرمجة للأطفال.' },
+                    { title: 'صيد الآمن', desc: 'لعبة تعلم الأطفال كيفية كشف الروابط الخادعة (Phishing).' },
+                    { title: 'تصميم إبداعي', desc: 'استخدام أدوات بسيطة لعمل بوسترات تعليمية.' }
+                ],
+                exercises: [
+                    { title: 'فحص الخصوصية', desc: 'مراجعة إعدادات الخصوصية في حسابات التواصل الاجتماعي.' },
+                    { title: 'البحث الذكي', desc: 'كيفية استخدام محركات البحث للحصول على نتائج دقيقة وموثوقة.' },
+                    { title: 'إدارة الوقت الرقمي', desc: 'تطبيق قواعد لاستخدام الهاتف في المنزل.' }
+                ],
+                workshops: [
+                    { title: 'الأمان السيبراني', desc: 'كيف نحمي أجهزتنا من الفيروسات والاختراق.' },
+                    { title: 'التعليم عن بعد', desc: 'أفضل التطبيقات والمواقع للتعليم الإلكتروني.' },
+                    { title: 'الذكاء الاصطناعي', desc: 'مقدمة عن الذكاء الاصطناعي وكيف يمكن استخدامه إيجابياً.' }
+                ],
+                discussions: [
+                    { title: 'إدمان الشاشات', desc: 'ما هي الحدود الصحية لاستخدام الأجهزة اللوحية؟' },
+                    { title: 'الواقع الافتراضي', desc: 'تأثير الألعاب الافتراضية على سلوك الأطفال.' }
+                ],
+                suggestions: [
+                    { title: 'مراجعة التطبيقات', desc: 'اقتراح إضافة قسم لمراجعات أولياء الأمور للتطبيقات.' },
+                    { title: 'دليل فني', desc: 'دليل لحل المشاكل التقنية الشائعة.' }
+                ]
+            },
+            'school': {
+                title: 'الشراكة المدرسية',
+                desc: 'تعاون مثمر بين المنزل والمدرسة',
+                activities: [
+                    { title: 'يوم مفتوح', desc: 'زيارة المدرسة والمشاركة في الفعاليات الصفية.' },
+                    { title: 'متطوعون في الصف', desc: 'مشاركة أولياء الأمور في قراءة قصة أو إعطاء محاضرة هادفة.' },
+                    { title: 'نظافة المدرسة', desc: 'نشاط تطوعي لطلاب وأهالي المدرسة للحفاظ على البيئة.' }
+                ],
+                exercises: [
+                    { title: 'تحليل البطاقة التقريرية', desc: 'كيف نقرأ تقرير الطالب ونتعرف على نقاط القوة والضعف.' },
+                    { title: 'التحضير للمقابلة', desc: 'تمرين تحضير الأسئلة المهمة قبل لقاء المعلم.' },
+                    { title: 'متابعة الواجب', desc: 'آلية يومية للتأكد من إنجاز الواجبات المدرسية دون ضغط.' }
+                ],
+                workshops: [
+                    { title: 'فن المقابلة مع المعلم', desc: 'كيف نجعل لقاءنا مع المعلمين بناءً ومثمراً.' },
+                    { title: 'فهم المناهج', desc: 'شرح مبسط للمناهج الدراسية الجديدة وكيف يمكن للأهل المساعدة.' },
+                    { title: 'إدارة سلوك الصف', desc: 'كيف نتعاون مع المدرسة لتصحيح السلوكيات السلبية.' }
+                ],
+                discussions: [
+                    { title: 'الواجب المنزلي', desc: 'هل هو ضروري أم عبء إضافي؟' },
+                    { title: 'العنف المدرسي', desc: 'كيف نحمي أبناءنا من التنمر في المدارس؟' }
+                ],
+                suggestions: [
+                    { title: 'منصة التواصل', desc: 'اقتراح تطوير تطبيق يربط الأهل بالمعلمين مباشرة.' },
+                    { title: 'دليل الآباء', desc: 'كتيب إرشادي لكل مرحلة دراسية.' }
+                ]
+            }
+        };
+
+        // وظائف التبديل والعرض
+        function openDetails(cardKey) {
+            const info = data[cardKey];
+            
+            // تحديث العناوين
+            document.getElementById('detailTitle').innerText = info.title;
+            document.getElementById('detailDesc').innerText = info.desc;
+
+            // تعبئة القوائم الخمس
+            populateList('list-activities', info.activities);
+            populateList('list-exercises', info.exercises);
+            populateList('list-workshops', info.workshops);
+            populateList('list-discussions', info.discussions);
+            populateList('list-suggestions', info.suggestions);
+
+            // إظهار قسم التفاصيل وإخفاء الرئيسي
+            document.getElementById('mainSection').style.display = 'none';
+            document.getElementById('detailSection').style.display = 'block';
+            
+            // إعادة تعيين التبويبات للتبويب الأول
+            switchTab('activities');
+            
+            // التمرير للأعلى
+            window.scrollTo(0, 0);
+        }
+
+        function closeDetails() {
+            document.getElementById('detailSection').style.display = 'none';
+            document.getElementById('mainSection').style.display = 'block';
+        }
+
+        function populateList(elementId, items) {
+            const list = document.getElementById(elementId);
+            list.innerHTML = '';
+            items.forEach(item => {
+                list.innerHTML += `
+                    <li>
+                        <span class="list-icon">◆</span>
+                        <div class="list-text">
+                            <h4>${item.title}</h4>
+                            <p>${item.desc}</p>
+                        </div>
+                    </li>
+                `;
+            });
+        }
+
+        function switchTab(tabId) {
+            // إخفاء كل المحتوى
+            document.querySelectorAll('.content-box').forEach(el => el.classList.remove('active'));
+            // إزالة التفعيل من كل الأزرار
+            document.querySelectorAll('.sub-tab-btn').forEach(el => el.classList.remove('active'));
+            
+            // تفعيل المطلوب
+            document.getElementById(tabId).classList.add('active');
+            // تفعيل الزر (يعتمد على ترتيب الزر، هنا سنعتمد على البحث عن النص أو الـ onclick، للأبسط سنستخدم event.target إذا تم تمريره، لكن هنا سنبحث يدوياً)
+            const buttons = document.querySelectorAll('.sub-tab-btn');
+            if(tabId === 'activities') buttons[0].classList.add('active');
+            if(tabId === 'exercises') buttons[1].classList.add('active');
+            if(tabId === 'workshops') buttons[2].classList.add('active');
+            if(tabId === 'discussions') buttons[3].classList.add('active');
+            if(tabId === 'suggestions') buttons[4].classList.add('active');
+        }
+
+        function sendToWhatsapp(e) {
+            e.preventDefault();
+            var name = document.getElementById('fullname').value;
+            var phoneNumber = "962777329430";
+            var message = "مرحباً، أنا " + name + ". أرغب في الانضمام لمنصة تمكين والاستفادة من برامجها التفصيلية.";
+            var url = "https://api.whatsapp.com/send?phone=" + phoneNumber + "&text=" + encodeURIComponent(message);
+            window.open(url, '_blank');
+        }
+    </script>
+</body>
+</html>
